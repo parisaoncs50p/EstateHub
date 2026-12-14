@@ -1,0 +1,69 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap");
+@import "tailwindcss";
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Vazirmatn", sans-serif;
+  background-color: #f8fafc;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html[data-language="en"] body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(.985);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-reveal { opacity: 1; transform: none; transition: none; }
+}
+
+
+/* EstateHub depth and scroll motion */
+.property-3d-card {
+  transform: perspective(1100px) translateY(var(--scroll-depth, 0px)) rotateX(var(--scroll-tilt, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease;
+  backface-visibility: hidden;
+}
+.property-3d-card:hover {
+  transform: perspective(1100px) translateY(-10px) rotateX(2deg) rotateY(-1deg);
+}
+.property-3d-card [data-3d-image="true"] {
+  transform: translateZ(18px) scale(1.025);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.property-3d-card:hover [data-3d-image="true"] {
+  transform: translateZ(34px) scale(1.09);
+}
+[data-reveal="true"] { perspective: 1200px; }
+@media (prefers-reduced-motion: reduce) {
+  .property-3d-card, .property-3d-card [data-3d-image="true"] { transform: none !important; transition: none !important; }
+}
+
+/* Smooth layered depth for hero and listing imagery */
+[data-parallax="true"] { background-attachment: scroll; background-size: cover; transform: translateZ(0); }
+[data-3d-image="true"] { transform: translateZ(22px) scale(1.035); transform-style: preserve-3d; }
+.property-3d-card:hover { box-shadow: 0 28px 55px -24px rgb(15 23 42 / .42); }
+html[data-language="ar"] body { font-family: "Vazirmatn", Tahoma, sans-serif; }
